@@ -47,7 +47,7 @@ GFX_LLF_LUT_PIXELS:
 ; _GFX_LoadLargeFont_Sprite - Used to create 2x scale sprite definition.
 ;
 ; INPUT:
-;   IX - sprite data pointer
+;   IX  = sprite data pointer
 ;
 ; DESTROYS: All
 ;****************************************************************
@@ -236,10 +236,10 @@ GFX_TextLargeRenderSize:
 ;   pixels if it was rendered.
 ;
 ; INPUT:
-;   IY - String Pointer (null terminated)
+;   IY  = String Pointer (null terminated)
 ;
 ; OUTPUT:
-;   DE - Text size in pixels.
+;   DE  = Text size in pixels.
 ;
 ; DESTROYS: All
 ;****************************************************************

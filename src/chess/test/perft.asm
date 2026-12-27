@@ -29,8 +29,8 @@ PERFT_DEBUG_PRINT_NODE_FORMAT: db "%s%s: %d (BC=%d)", 0
 ; Perft_Debug_SquareToNotation - (internal)
 ;
 ; INPUT:
-;    A - square
-;   IX - ptr to notation string
+;    A  = square
+;   IX  = ptr to notation string
 ;
 ; DESTROYS: A
 ;****************************************************************
@@ -56,8 +56,8 @@ Perft_Debug_PrintNode_Count: db 0
 ; Perft_Debug_PrintNode - (internal)
 ;
 ; INPUT:
-;   BC - move
-;   DE - node count
+;   BC  = move
+;   DE  = node count
 ;
 ; DESTROYS: None
 ;****************************************************************
@@ -112,10 +112,10 @@ Perft_Debug_PrintNode:
 ; Perft_Recursive - (internal)
 ;
 ; INPUT:
-;   A - depth to search
+;   A   = depth to search
 ;
 ; OUTPUT:
-;   DE - number of moves found
+;   DE  = number of moves found
 ;
 ; DESTROYS: All
 ;****************************************************************
@@ -143,7 +143,7 @@ Perft_Recursive:
     push iy
     call MoveGen_Generate
     pop iy
-    ld a, (MG_MoveCount)
+    ld a, (C_MoveCount)
     or a
     jp z, .exit
     ld (iy-PERFT_STK_MOVE_COUNT), a     ;note: decremented as loop variable
@@ -154,7 +154,7 @@ Perft_Recursive:
     cp 1
     jr nz, .skipBaseCase
 
-    ld a, (MG_MoveCount)
+    ld a, (C_MoveCount)
     ld (iy-PERFT_STK_NODE_COUNT), a
 
     jp .exit
@@ -222,10 +222,10 @@ PERFT_RUNTEST_STR_FAIL: db "FAIL", 0
 ; Perft_RunTest - (internal) 
 ;
 ; INPUT:
-;   IX - position fen string
-;   IY - expected node count array
-;   A - max depth
-;   C - test position number (for printout)
+;   IX  = position fen string
+;   IY  = expected node count array
+;   A   = max depth
+;   C   = test position number (for printout)
 ;
 ; OUTPUT:
 ;   Set Z flag if test passed, reset if failed.
@@ -396,7 +396,7 @@ Perft_RunTest:
 ;   any errors.
 ;
 ; INPUT:
-;   A - max depth (use 5 for full testing)
+;   A   = max depth (use 5 for full testing)
 ;
 ; DESTROYS: All
 ;****************************************************************

@@ -8,10 +8,12 @@ DEBUG_PRINTREGA_STOP: db 0
 DEBUG_PRINTREGA_FORMAT: db "A: %d", 0
 
 ;****************************************************************
-; Debug_PrintRegA - print register A to screen, on next call will
-;   print again but lower.
+; Debug_PrintRegA - print register A to screen on new line.
 ;
-; DESTROYS: NONE
+; INPUT:
+;   A   = value
+;
+; DESTROYS: None
 ;****************************************************************
 Debug_PrintRegA:
     pushallexx

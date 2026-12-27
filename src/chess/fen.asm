@@ -33,7 +33,7 @@ _fen_board_index: db 0
 ;   string.
 ;
 ; INPUT:
-;   IX - FEN string pointer.
+;   IX  = FEN string pointer.
 ;
 ; DESTROYS: All
 ;****************************************************************

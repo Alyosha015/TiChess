@@ -16,7 +16,7 @@ _BUI_SelectedSquare: db -1
 _BUI_SelectedSquareMoveCount: db 0
 _BUI_SelectedPromotionSquare: db 0  ;stores destination square of promoting pawn
 
-_BUI_LegalMoves: dl 0       ;stores pointer to allocated move list
+_BUI_LegalMoveListPtr: dl 0       ;stores pointer to allocated move list
 _BUI_LegalMovesCount: db 0  ;number of legal moves
 _BUI_HasPromotionMove: db 0 ;true when selected piece can promote on it's move
 
@@ -33,7 +33,7 @@ _BUI_Move:                  ;this label is used to set the 3 bytes below
 ;****************************************************************
 BUI_Init:
     call AllocMoves
-    ld (_BUI_LegalMoves), ix
+    ld (_BUI_LegalMoveListPtr), ix
 
     ret
 
@@ -41,7 +41,7 @@ BUI_Init:
 ; BUI_Free - Call once on program exit.
 ;****************************************************************
 BUI_Free:
-    ld ix, (_BUI_LegalMoves)
+    ld ix, (_BUI_LegalMoveListPtr)
     call FreeMoves
 
     ret
@@ -121,7 +121,8 @@ BUI_DrawTick:
 ;   where a piece moves or is removed on squares not on the end
 ;   square of the move.
 ;
-; INPUT: Assume _BUI_Move is loaded with move to be played.
+; INPUT: 
+;   _BUI_Move is loaded with move to be played.
 ;
 ; DESTROYS: A, HL, DE
 ;****************************************************************
@@ -211,11 +212,11 @@ BUI_ClearSelectedSquare:
     pop bc                  ;restore loop counter
     djnz .loop
 .loopBreak:
-    ;clear legal moves lookup data (192*2 B)
+    ;clear legal moves lookup data (192 + 81 B)
     ld hl, BUI_SquareToMove
     ld (hl), 0
     ld de, BUI_SquareToMove+1
-    ld bc, 383              ;64 * 6 - 1
+    ld bc, 272              ;192 + 81 - 1
     ldir
 
     ld a, -1
@@ -362,7 +363,7 @@ BUI_LoadPieceMoves:
     or a
     ret z                   ;return if there are no legal moves,
                             ;although this shouldn't happen
-    ld ix, (_BUI_LegalMoves)
+    ld ix, (_BUI_LegalMoveListPtr)
     ld iy, BUI_MovesForSelectedPiece
 
     ex af, af'              ;zero A', which stores if a legal move for the square was found.
@@ -429,10 +430,10 @@ BUI_LoadPieceMoves:
     ret
 
 BUI_StateLoadLegalMoves:
-    ld ix, (_BUI_LegalMoves)
+    ld ix, (_BUI_LegalMoveListPtr)
     call MoveGen_Generate
 
-    ld a, (MG_MoveCount)
+    ld a, (C_MoveCount)
     ld (_BUI_LegalMovesCount), a
 
     ld a, BUI_STATE_SELECT_PIECE
@@ -732,7 +733,7 @@ _bui_square_color: db 0 ;WHITE=1 BLACK=0
 ; BUI_DrawSquare - Redraws provided square.
 ;
 ; INPUT:
-;   A - board position (0-63)
+;   A   = board position (0-63)
 ;
 ; DESTROYS: All
 ;****************************************************************
@@ -907,7 +908,7 @@ BUI_DrawSquare:
 ;   in promotion mode to draw squares with the piece selection. 
 ;
 ; INPUT:
-;   BC - Move at square (from BUI_SquareToMove)
+;   BC  = Move at square (from BUI_SquareToMove)
 ;
 ; DESTROYS: All
 ;****************************************************************

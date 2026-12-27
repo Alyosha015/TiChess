@@ -26,6 +26,8 @@ GameInit:
 ; GameExit - Call to properly exit program.
 ;****************************************************************
 GameExit:
+    call Engine_Free
+
     call BUI_Free
 
     call Exit

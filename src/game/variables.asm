@@ -14,6 +14,12 @@ PLAYER_TYPE_COMPUTER := 1
 Game_WhitePlayerType: db PLAYER_TYPE_HUMAN
 Game_BlackPlayerType: db PLAYER_TYPE_HUMAN
 
+Game_WhiteTimeLeft: dl 0
+Game_BlackTimeLeft: dl 0
+
+Game_WhiteIncrement: dl 0
+Game_BlackIncrement: dl 0
+
 ; BoardUi 
 PERSPECTIVE_WHITE := 1
 PERSPECTIVE_BLACK := 0
@@ -33,4 +39,4 @@ BUI_DirtySquares := MEM_BUI_DIRTY_SQUARES   ;64 B
 ;promotion moves. 
 BUI_SquareToMove := MEM_BUI_SQUARE_TO_MOVE  ;192 B
 ;sequential list of all legal moves for a selected piece.
-BUI_MovesForSelectedPiece := MEM_BUI_MOVES_FOR_SELECTED_PIECE   ;192 B
+BUI_MovesForSelectedPiece := MEM_BUI_MOVES_FOR_SELECTED_PIECE   ;81 B

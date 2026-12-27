@@ -37,5 +37,6 @@ C_EnemyPlPtr: dl 0
 
 ;following variables are updated by the move generator:
 C_InCheck: db 0
+C_MoveCount: db 0
 C_CurrentKing: db 0     ;stores positions of kings (MG_KING_NONE if there's no king)
 C_EnemyKing: db 0

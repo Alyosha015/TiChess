@@ -40,8 +40,8 @@ DEBUG_PRINT_SQUARE_COUNTER: db 0
 ;   used by Debug_PrintBoardMaps.
 ;
 ; INPUT:
-;   IX - map pointer
-;   BC - top left corner vram coordinates
+;   IX  = map pointer
+;   BC  = top left corner vram coordinates
 ;
 ; DESTROYS: All
 ;****************************************************************

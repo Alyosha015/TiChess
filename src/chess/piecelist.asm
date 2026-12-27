@@ -69,12 +69,11 @@ PL_Init:
 ;   one color of pieces.
 ;
 ; INPUT:
-;   IX - piecelist data start address
-;   IY - LUT first entry start address
+;   IX  = piecelist data start address
+;   IY  = LUT first entry start address
 ;
 ; DESTROYS:
 ;   IX, IY, DE, BC, A
-;
 ;****************************************************************
 _PL_InitSideLUT:
     ld de, PL_RESERVE_BYTE_COUNT
@@ -118,8 +117,8 @@ PL_ResetAll:
 ; PL_Add - Add piece to selected square of piecelist.
 ;
 ; INPUT:
-;   IX - piecelist
-;   DE - board index for piece
+;   IX  = piecelist
+;   DE  = board index for piece
 ;
 ; DESTROYS:
 ;   IX, HL, DE, BC
@@ -148,8 +147,8 @@ PL_Add:
 ; PL_Remove - Remove piece at selected square of piecelist.
 ;
 ; INPUT:
-;   IX - piecelist
-;   DE - board index to remove
+;   IX  = piecelist
+;   DE  = board index to remove
 ;
 ; DESTROYS:
 ;   IX, IY, HL, DE, BC
@@ -188,9 +187,9 @@ PL_Remove:
 ; PL_Move - Updates position of piece.
 ;
 ; INPUT:
-;   IX - piecelist
-;   DE - position
-;   BC - new position
+;   IX  = piecelist
+;   DE  = position
+;   BC  = new position
 ;
 ; DESTROYS:
 ;   IX, IY, HL, DE, BC

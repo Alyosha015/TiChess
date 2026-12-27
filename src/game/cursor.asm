@@ -48,8 +48,8 @@ _Cur_DownRepeatTimer: dl 0
 ;   when repeat when held down (such as arrow keys).
 ;
 ; INPUT:
-;   IX - Cursor_XXXXPresses address
-;   Z Flag - Bit test for keyboard result.
+;   IX  = Cursor_XXXXPresses address
+;   Z Flag  = Bit test for keyboard result.
 ;
 ; DESTROYS: A, HL, DE, BC
 ;****************************************************************
@@ -123,8 +123,8 @@ _Cur_EnterPressed: db 0
 ;   which don't repeat when pressed.
 ;
 ; INPUT:
-;   IX - Cursor_XXXXPressed address
-;   Z Flag - Bit test for keyboard result.
+;   IX  = Cursor_XXXXPressed address
+;   Z Flag  = Bit test for keyboard result.
 ;
 ; DESTROYS: A, HL, DE, BC
 ;****************************************************************

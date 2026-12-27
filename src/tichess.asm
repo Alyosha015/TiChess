@@ -43,6 +43,7 @@
     include "chess/engine.asm"
     include "chess/board.asm"
     include "chess/movegen.asm"
+    include "chess/arbiter.asm"
 
     ;debug and testing
     ;include "chess/test/dbg_move_generator.asm"

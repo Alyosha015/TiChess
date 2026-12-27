@@ -1,4 +1,9 @@
 ;****************************************************************
+;   All interations between the chess engine and other parts
+; of the program all happen through here.
+;****************************************************************
+
+;****************************************************************
 ; Engine_Init - Should only be called once. Not the reset subroutine.
 ;
 ; DESTROYS: All
@@ -6,7 +11,19 @@
 Engine_Init:
     call PL_Init
 
+    call Arbiter_Init
+
     call Engine_Reset
+
+    ret
+
+;****************************************************************
+; Engine_Free - Should be called at the end of the program.
+;
+; DESTROYS: All
+;****************************************************************
+Engine_Free:
+    call Arbiter_Free
 
     ret
 
@@ -35,7 +52,7 @@ Engine_Reset:
 ; Engine_Load - Load board position from FEN string.
 ;
 ; INPUT:
-;   IX - FEN string.
+;   IX  = FEN string.
 ;
 ; DESTROYS: All
 ;****************************************************************
@@ -52,7 +69,7 @@ Engine_Load:
 ;   already set.
 ;
 ; INPUT:
-;   BC - move
+;   BC  = move
 ;
 ; DESTROYS: All
 ;****************************************************************
@@ -62,7 +79,7 @@ Engine_MakeMove := Board_MakeMove
 ; Engine_UnmakeMove - Undo just played move on chessboard.
 ;
 ; INPUT:
-;   BC - move
+;   BC  = move
 ;
 ; DESTROYS: All
 ;****************************************************************

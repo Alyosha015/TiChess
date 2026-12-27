@@ -61,7 +61,7 @@ Board_PopBoardState:
 ;   C_CastleFlags.
 ;
 ; INPUT:
-;   A - Rook's square index.
+;   A   = Rook's square index.
 ;
 ; DESTROYS: A, IXL
 ;****************************************************************
@@ -102,7 +102,7 @@ Board_RemoveRookCastlingRights:
 ;   already set.
 ;
 ; INPUT:
-;   BC - move
+;   BC  = move
 ;
 ; DESTROYS: All
 ;****************************************************************
@@ -406,7 +406,7 @@ Board_MakeMove:
 ; Board_UnmakeMove - Undo just played move on board.
 ;
 ; INPUT:
-;   BC - move
+;   BC  = move
 ;
 ; DESTROYS: All
 ;****************************************************************

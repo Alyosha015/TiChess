@@ -5,8 +5,8 @@ U_EQUALDEHL_HL: dl 0
 ; Util_EqualDEHL - Check if 3-byte values in DE and HL are equal.
 ;
 ; INPUT: 
-;   DE - value
-;   HL - value
+;   DE  = value
+;   HL  = value
 ; 
 ; OUTPUT:
 ;   Set Z flag if equal, reset if not equal.

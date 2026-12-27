@@ -4,8 +4,6 @@ _MG_Moves: dl 0             ;stores pointer to move-list
 _MG_MovesNext: dl 0         ;stores pointer to next empty 3 byte cell in move-list,
                             ;stored in MG_Moves. Simplifies adding next move.
 
-MG_MoveCount: db 0          ;tracks number of moves added to move-list
-
 ;internal variables used by move generator
 
 _MG_InDoubleCheck: db 0
@@ -49,8 +47,8 @@ MoveGen_CountCheck:
 ; MoveGen_AddMove - (internal) adds move to movelist.
 ;
 ; INPUT:
-;   D - start square of move
-;   E - end square of move
+;   D   = start square of move
+;   E   = end square of move
 ;
 ; DESTROYS: HL, A
 ;****************************************************************
@@ -60,14 +58,14 @@ MoveGen_AddMove:
 ; MoveGen_AddMove - (internal) adds move to movelist with flag.
 ;
 ; INPUT:
-;   A - flag
-;   D - start square of move
-;   E - end square of move
+;   A   = flag
+;   D   = start square of move
+;   E   = end square of move
 ;
 ; DESTROYS: HL
 ;****************************************************************
 MoveGen_AddMoveFlag:
-    ld hl, MG_MoveCount
+    ld hl, C_MoveCount
     inc (hl)
 
     ld hl, (_MG_MovesNext)
@@ -89,14 +87,14 @@ MoveGen_AddMoveFlag:
 ;   pawn captures.
 ;
 ; INPUT:
-;   C - piece's square
-;   B - dirOffset
-;   DE - $0000XX
+;   C   = piece's square
+;   B   = dirOffset
+;   DE  = $0000XX
 ;
 ; OUTPUT:
 ;   Sets Z flag if true.
 ;
-; DESTROYS: A, HL, DE=$0000XX
+; DESTROYS: A, HL, DE = $0000XX
 ;****************************************************************
 MoveGen_MovingOnRay:
     ld a, (C_CurrentKing)   ;LUT_SquareToSquareDir is indexed by [63 + square - raySource]
@@ -330,12 +328,11 @@ MoveGen_GeneratePinMaps:
 ;   for queen / rook / bishop.
 ;
 ; INPUT:
-;   IX - selected piece list pointer.
-;   A - number of pieces in piece list.
-;   B - start direction (0-7)
-;   C - end direction (1-8) (offset by 1, C=8 -> end at 7)
-;
-;   DE = $0000XX
+;   IX  = selected piece list pointer.
+;   A   = number of pieces in piece list.
+;   B   = start direction (0-7)
+;   C   = end direction (1-8) (offset by 1, C=8 -> end at 7)
+;   DE  = $0000XX
 ;
 ; DESTROYS: All, DE = $0000XX
 ;****************************************************************
@@ -546,10 +543,9 @@ MoveGen_GenerateEnemyKnightAttackMap:
 ;   and CheckMap handling given a pawn position and attack direction.
 ;
 ; INPUT:
-;   C - pawn position
-;   IYH - attack direction offset
-;
-;   DE = $0000XX
+;   C   = pawn position
+;   IYH = attack direction offset
+;   DE  = $0000XX
 ;
 ; DESTROYS: A, B, HL, DE
 ;****************************************************************
@@ -714,7 +710,7 @@ MoveGen_GenerateAttackMaps:
 ; MoveGen_GenerateKingMoves - (internal) moves for current king.
 ;
 ; INPUT:
-;   A - king's position
+;   A   = king's position
 ;
 ; DESTROYS: All
 ;****************************************************************
@@ -875,12 +871,11 @@ MoveGen_GenerateKingMoves:
 ;   to make it work for bishop/rook/queen movement.
 ;
 ; INPUT:
-;   IX - selected piecelist pointer.
-;   A - number of pieces in piecelist.
-;   B - start direction (0-7)
-;   C - end direction (1-8) (offset by 1, C=8 -> end at 7)
-;
-;   DE = $0000XX
+;   IX  = selected piecelist pointer.
+;   A   = number of pieces in piecelist.
+;   B   = start direction (0-7)
+;   C   = end direction (1-8) (offset by 1, C=8 -> end at 7)
+;   DE  = $0000XX
 ;
 ; DESTROYS: All
 ;****************************************************************
@@ -1208,8 +1203,8 @@ MoveGen_GenerateKnightMoves:
 ;   the move illegal.
 ;
 ; INPUT:
-;   C - pawn square
-;   DE = $0000XX
+;   C   = pawn square
+;   DE  = $0000XX
 ;
 ; OUTPUT:
 ;   Sets Z flag if legal.
@@ -1456,10 +1451,10 @@ MoveGen_ValidateEnPassantCapture:
 ;   direction.
 ;
 ; INPUT:
-;   C - pawn square
-;   IYL - direction offset
-;   IXL - is promotion rank
-;   DE - $0000XX
+;   C   = pawn square
+;   IYL = direction offset
+;   IXL = is promotion rank
+;   DE  = $0000XX
 ;
 ; DESTROYS: All except C', C, IYL, IYH, IXL
 ;****************************************************************
@@ -1589,10 +1584,10 @@ MoveGen_GeneratePawnCaptureInDirection:
 ;   pawn.
 ;
 ; INPUT:
-;   C - pawn square
-;   IYH - pawn file
-;   IXL - is promotion rank
-;   DE - $0000XX
+;   C   = pawn square
+;   IYH = pawn file
+;   IXL = is promotion rank
+;   DE  = $0000XX
 ;
 ; DESTROYS: All except C', C, IX, IYH, DE=$0000XX
 ;****************************************************************
@@ -1634,10 +1629,10 @@ MoveGen_GeneratePawnCaptureMoves:
 ;   (foward and double advance) for a single provided pawn.
 ;
 ; INPUT:
-;   C - pawn square
-;   IXH - is double advance rank
-;   IXL - is promotion rank
-;   DE - $0000XX
+;   C   = pawn square
+;   IXH = is double advance rank
+;   IXL = is promotion rank
+;   DE  = $0000XX
 ;
 ; DESTROYS: All except C, A', C', IX, IY
 ;****************************************************************
@@ -1856,7 +1851,7 @@ MoveGen_Init:
     xor a
     ld (C_InCheck), a
     ld (_MG_InDoubleCheck), a
-    ld (MG_MoveCount), a
+    ld (C_MoveCount), a
     ld (_MG_EpPossible), a
     ld (_MG_CanCastleKingside), a
     ld (_MG_CanCastleQueenside), a
@@ -1967,8 +1962,8 @@ MoveGen_Init:
 ; MoveGen_Generate - Generates moves for current board state and
 ;   position.
 ;
-; INPUT: IX - Movelist pointer
-; OUTPUT: NONE
+; INPUT:
+;   IX  = Movelist pointer
 ;
 ; DESTROYS: All
 ;****************************************************************
