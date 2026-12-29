@@ -1,5 +1,5 @@
-U_EQUALDEHL_DE: dl 0
-U_EQUALDEHL_HL: dl 0
+_Util_EqualDEHL_DE: dl 0
+_Util_EqualDEHL_HL: dl 0
 
 ;****************************************************************
 ; Util_EqualDEHL - Check if 3-byte values in DE and HL are equal.
@@ -17,11 +17,11 @@ Util_EqualDEHL:
     push ix
     push iy
 
-    ld (U_EQUALDEHL_DE), de
-    ld (U_EQUALDEHL_HL), hl
+    ld (_Util_EqualDEHL_DE), de
+    ld (_Util_EqualDEHL_HL), hl
 
-    ld ix, U_EQUALDEHL_DE
-    ld iy, U_EQUALDEHL_HL
+    ld ix, _Util_EqualDEHL_DE
+    ld iy, _Util_EqualDEHL_HL
 
     ld a, (ix)
     cp (iy)

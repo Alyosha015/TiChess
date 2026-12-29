@@ -39,9 +39,8 @@ Debug_PrintRegA:
 Debug_Reset:
     pushall
     
-    ld de, 0
-    ld hl, DEBUG_PRINTREGA_Y
-    ld (hl), de
+    ld hl, 0
+    ld (DEBUG_PRINTREGA_Y), hl
 
     xor a
     ld (DEBUG_PRINTREGA_C), a

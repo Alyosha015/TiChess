@@ -10,15 +10,24 @@ GameInit:
     call GFX_InitColorPalette
     call GFX_LoadLargeFont
 
-;Chess Engine
-    call Engine_Init
-    ;ld ix, FEN_StartPosition
-    ld ix, TEST_FEN
-    call Engine_Load
-
 ;Game Logic
     call BUI_Init
-    call BUI_Reset
+
+    ld a, PLAYER_TYPE_HUMAN
+    ld (Game_WhitePlayerType), a
+    ld (Game_BlackPlayerType), a
+
+    ld hl, 120 * 128            ; 120 second timer
+    ld (Game_WhiteTimeLeft), hl
+    ld (Game_BlackTimeLeft), hl
+
+    ld hl, 5 * 128              ; 5 second increment
+    ld (Game_WhiteIncrement), hl
+    ld (Game_BlackIncrement), hl
+
+    ld ix, FEN_StartPosition
+    ld ix, TEST_FEN
+    call Match_Start
 
     ret
 

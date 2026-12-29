@@ -116,7 +116,7 @@ BUI_DrawTick:
 ; * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
 
 ;****************************************************************
-; BUI_MakeCastleEpSquaresForRedraw - (internal) Covers the edge
+; BUI_MarkCastleEpSquaresForRedraw - (internal) Covers the edge
 ;   case square redraw for en passant captures and castling,
 ;   where a piece moves or is removed on squares not on the end
 ;   square of the move.
@@ -126,7 +126,7 @@ BUI_DrawTick:
 ;
 ; DESTROYS: A, HL, DE
 ;****************************************************************
-BUI_MakeCastleEpSquaresForRedraw:
+BUI_MarkCastleEpSquaresForRedraw:
     ld a, (_BUI_Move_Flag)  ;early return if move flag is 0
     or a
     ret z
@@ -486,7 +486,7 @@ BUI_StateSelectDestination:
     add hl, de
     ld bc, (hl)
     ld (_BUI_Move), bc
-    or a                    ;clear carry flag
+    ; or a                  ;carry flag already cleared by ADD HL, DE
     sbc hl, hl              ;clear hl
     sbc hl, bc              ;zero flag will be set if BC=0
     jp z, .noMoveAtSquare
@@ -497,8 +497,12 @@ BUI_StateSelectDestination:
 .notPromotionMove:
     ;if it's not a promotion move, the move can be played now.
 
-    call BUI_MakeCastleEpSquaresForRedraw
-    call Engine_MakeMove    ;BC still has the move stored
+    push bc                 ;preserve move in BC
+    call Match_MakeMove
+    pop bc                  ;restore move in BC
+
+    call BUI_MarkCastleEpSquaresForRedraw
+    call Engine_MakeMove    ;uses move in BC
     call BUI_ClearSelectedSquare
 
     ld a, BUI_STATE_LOAD_LEGAL_MOVES
@@ -527,7 +531,7 @@ BUI_StateSelectDestination:
     ld a, (C_CurrentColor)  ;current color = 0 (B) | 8 (W)
     add a                   ;(-2*CurrentColor+8) = 24 (B) | -24 (W)
     ld c, a                 ;C=A*2
-    add a, a                ;A=A*4
+    add a                   ;A=A*4
     add c                   ;A=A*6 = 0 (B) | 48 (W)
     neg
     add 24
@@ -544,7 +548,7 @@ BUI_StateSelectDestination:
     ld (_BUI_SelectedPromotionSquare), a
     ld de, 0
     ld e, a                 ;DE = A * 3
-    add a, a
+    add a
     add e
     ld e, a
 
@@ -629,14 +633,18 @@ BUI_StateSelectPromotion:
     ld (_BUI_Move), bc
 
     ;check if move is zero
-    or a                    ;clear carry flag
+    ; or a                  ;carry flag already cleared by ADD HL, DE
     sbc hl, hl              ;clear hl
     sbc hl, bc              ;zero flag will be set if BC=0
     jr z, .noMoveAtSquare
 
     ;play promotion move
 
-    call Engine_MakeMove    ;BC still has the move stored
+    push bc                 ;preserve move in BC
+    call Match_MakeMove
+    pop bc                  ;restore move in BC
+
+    call Engine_MakeMove    ;uses move in BC
     call BUI_ClearPromotionSelectionSquares
     call BUI_ClearSelectedSquare
 
@@ -829,7 +837,7 @@ BUI_DrawSquare:
     mlt de
     add hl, de
     ld bc, (hl)
-    or a                    ;clear carry flag
+    ; or a                  ;carry flag already cleared by ADD HL, DE
     sbc hl, hl              ;clear hl
     sbc hl, bc              ;zero flag will be set if BC=0
     jr z, .skipDrawMoveDestinationMarker

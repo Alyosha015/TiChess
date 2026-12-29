@@ -80,15 +80,14 @@ LCD_WaitForRefresh:
 ;****************************************************************
 ; LCD_EnableDoubleBuffering - Enables double buffering
 ;
-; DESTROYS: A, HL, DE
-;
+; DESTROYS: A, HL
 ;****************************************************************
 LCD_EnableDoubleBuffering:
-    ld de, LCD_BUFFER_1
-    ld (LCD_DrawBuffer), de
+    ld hl, LCD_BUFFER_1
+    ld (LCD_DrawBuffer), hl
 
-    ld de, LCD_BUFFER_0
-    ld (LCD_DMA), de
+    ld hl, LCD_BUFFER_0
+    ld (LCD_DMA), hl
 
     ;set interrupt status for double buffering
     ld a, 4
@@ -99,13 +98,12 @@ LCD_EnableDoubleBuffering:
 ;****************************************************************
 ; LCD_DisableDoubleBuffering - Disables double buffering
 ;
-; DESTROYS: A, HL, DE
-;
+; DESTROYS: A, HL
 ;****************************************************************
 LCD_DisableDoubleBuffering:
-    ld de, LCD_BUFFER_0
-    ld (LCD_DrawBuffer), de
-    ld (LCD_DMA), de
+    ld hl, LCD_BUFFER_0
+    ld (LCD_DrawBuffer), hl
+    ld (LCD_DMA), hl
 
     xor a
     ld (LCD_ICR), a

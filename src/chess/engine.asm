@@ -42,9 +42,8 @@ Engine_Reset:
     call PL_ResetAll
 
     ;reset board state stack pointer
-    ld hl, _B_StateStackPtr
-    ld de, C_BoardStateStack
-    ld (hl), de
+    ld hl, C_BoardStateStack
+    ld (_B_StateStackPtr), hl
 
     ret
 
@@ -93,26 +92,18 @@ Engine_UnmakeMove := Board_UnmakeMove
 ;****************************************************************
 Engine_SetIndexVariables:
     ld a, (C_WhiteToMove)
-    or a
-    jr z, .blackToMove
-.whiteToMove:
-    ld (C_CurrentIndex), a  ;since A = (C_WhiteToMove) = 1 here
-    ld a, 8
-    ld (C_CurrentColor), a
 
-    xor a
+    ld (C_CurrentIndex), a
+    xor 1
     ld (C_EnemyIndex), a
-    ld (C_EnemyColor), a
 
-    ret
-.blackToMove:
-    ld (C_CurrentIndex), a  ;since A = (C_WhiteToMove) = 0 here
+    add a                   ; ~A *= 8
+    add a
+    add a
+
+    ld (C_EnemyColor), a
+    xor 8                   ;~A * 8 -> A * 8
     ld (C_CurrentColor), a
-
-    ld a, 1
-    ld (C_EnemyIndex), a
-    ld a, 8
-    ld (C_EnemyColor), a
 
     ret
 
@@ -120,25 +111,19 @@ Engine_SetIndexVariables:
 ; Engine_SetPieceListVariables - (internal) sets C_CurrentPlPtr
 ;   and C_EnemyPlPtr based on value of C_WhiteToMove.
 ;
-; DESTROYS: DE, AF
+; DESTROYS: HL, AF
 ;****************************************************************
 Engine_SetPieceListVariables:
+    ld hl, PL_White
+    ld de, PL_Black
+
     ld a, (C_WhiteToMove)
     or a
-    jr z, .blackToMove
+    jr nz, .whiteToMove
+;( .whiteToMove: )
+    ex hl, de                   ;swap
 .whiteToMove:
-    ld de, PL_White
-    ld (C_CurrentPlPtr), de
-
-    ld de, PL_Black
-    ld (C_EnemyPlPtr), de
-
-    ret
-.blackToMove:
-    ld de, PL_Black
-    ld (C_CurrentPlPtr), de
-
-    ld de, PL_White
+    ld (C_CurrentPlPtr), hl
     ld (C_EnemyPlPtr), de
 
     ret

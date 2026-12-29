@@ -14,6 +14,9 @@ PLAYER_TYPE_COMPUTER := 1
 Game_WhitePlayerType: db PLAYER_TYPE_HUMAN
 Game_BlackPlayerType: db PLAYER_TYPE_HUMAN
 
+;The below 4 values are stored in the timer's format of 128 ticks per second.
+;Don't modify order for addressing purposes.
+
 Game_WhiteTimeLeft: dl 0
 Game_BlackTimeLeft: dl 0
 

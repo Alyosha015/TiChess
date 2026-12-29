@@ -1,3 +1,11 @@
+;****************************************************************
+;
+; Various definitions for values used in the chess engine and
+; application. Don't update values as many subroutines depend
+; on the current values / relations.
+;
+;****************************************************************
+
 ;Piece data format:
 ; . . . . C T T T
 ; 7 6 5 4 3 2 1 0

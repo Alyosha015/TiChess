@@ -45,7 +45,7 @@ Arbiter_JudgeMatch:
     ld ix, (_Arbiter_MoveListPtr)
     call MoveGen_Generate
 
-;test for checkmate and stalemate conditions
+    ;test for checkmate and stalemate conditions
     ld a, (C_MoveCount)
     or a
     jr nz, .hasLegalMoves
@@ -60,7 +60,7 @@ Arbiter_JudgeMatch:
     ld a, ARBITER_WHITE_MATED
     jr nz, .checkmateWhiteToMove
 ;( .checkmateBlackToMove: )
-    add a, ARBITER_BLACK_MATED - ARBITER_WHITE_MATED
+    add ARBITER_BLACK_MATED - ARBITER_WHITE_MATED
 .checkmateWhiteToMove:
     ld (Arbiter_Result), a
     ret
@@ -191,7 +191,7 @@ Arbiter_JudgeMatch:
 
 .skipMaterialCheck:
 
-;nothing was found
+    ;no conditions were found
     xor a                   ;ARBITER_IN_PROGRESS = 0
     ld (Arbiter_Result), a
 

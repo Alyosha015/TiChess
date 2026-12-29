@@ -28,6 +28,7 @@
     ;game logic and graphics
     include "game/variables.asm"
     include "game/game.asm"
+    include "game/matchmanager.asm"
     include "game/cursor.asm"
     include "game/boardui.asm"
     include "game/sidebarui.asm"
@@ -46,11 +47,11 @@
     include "chess/arbiter.asm"
 
     ;debug and testing
-    ;include "chess/test/dbg_move_generator.asm"
-    ;include "chess/test/perft.asm"
-    ;include "chess/test/perft_data.asm"
+    ; include "chess/test/dbg_move_generator.asm"
+    ; include "chess/test/perft.asm"
+    ; include "chess/test/perft_data.asm"
 
-    include "debug/dbg_vars.asm"
+    ; include "debug/dbg_vars.asm"
 
 ;read only data
     include "data/font.asm"
