@@ -12,6 +12,7 @@ GameInit:
 
 ;Game Logic
     call BUI_Init
+    call SUI_Init
 
     ld a, PLAYER_TYPE_HUMAN
     ld (Game_WhitePlayerType), a
@@ -25,7 +26,7 @@ GameInit:
     ld (Game_WhiteIncrement), hl
     ld (Game_BlackIncrement), hl
 
-    ld ix, FEN_StartPosition
+    ; ld ix, STR_FEN_START_POSITION
     ld ix, TEST_FEN
     call Match_Start
 
@@ -53,7 +54,10 @@ GameTick:
     bit ti.kbitClear, a
     call nz, GameExit
 
+    call Match_GameTick
+
     call BUI_GameTick
+    call SUI_GameTick
 
     ret
 TEST_FEN: 

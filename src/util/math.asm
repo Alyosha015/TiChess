@@ -40,46 +40,30 @@ Util_EqualDEHL:
 
     ret
 
-
-
-;divides HL by D.
-;doesn't preserve HL, A, B
-Div24_8:
+;****************************************************************
+; Math_Div24_8 - Divide HL (24 bit) by C (8 bit). Store remainder
+;   (HL % C) in A.
+;
+; INPUT: 
+;   HL  = dividend
+;   C   = divisor
+;
+; OUTPUT:
+;   HL  = quotient  HL / C
+;   A   = remainder HL % C
+;
+; DESTROYS: A, HL, BC
+;****************************************************************
+Math_Div24_8:
     xor a
     ld b, 24
 .loop:
     add hl, hl
     rl a
-    cp d
+    cp c
     jr c, .noSub
-    sub d
+    sub c
     inc l
 .noSub:
     djnz .loop
-    ret
-
-;computes HL % D, expects unsigned numbers.
-;doesn't preserve HL, BC, D
-Mod24_8:
-;X % Y -> X - ((X / Y) * Y)
-    push hl ;preserve HL
-    call Div24_8
-    push hl ;HL -> BC
-    pop bc
-    ld hl, 0
-
-.loop: ;dumb multiplication algorithm in the meantime
-    add hl, bc
-    dec d
-    ld a, d
-    cp 0
-    jp nz, .loop
-
-    push hl ;HL -> BC
-    pop bc
-
-    pop hl
-
-    sbc hl, bc
-
     ret

@@ -54,6 +54,7 @@
     ; include "debug/dbg_vars.asm"
 
 ;read only data
+    include "data/strings.asm"
     include "data/font.asm"
     include "data/sprites.asm"
     include "data/chessLUTs.asm"
